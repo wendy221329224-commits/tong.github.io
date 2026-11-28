@@ -6,18 +6,18 @@
   <title>Sadie | Portfolio of Stage Photography</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@300;400&family=Noto+Serif+SC:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+SC:wght@300;400&display=swap" rel="stylesheet" />
 
   <style>
     :root {
       --bg: #070707;
-      --surface: #121212;
+      --surface: #111111;
       --text-main: #f2f2f2;
-      --text-sub: #b8b8b8;
-      --text-muted: #6e6e6e;
+      --text-sub: #c4c4c4;
+      --text-muted: #787878;
       --line: rgba(255, 255, 255, 0.14);
+      --line-strong: rgba(255, 255, 255, 0.32);
       --font-serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -26,18 +26,29 @@
     body {
       background-color: var(--bg);
       color: var(--text-main);
-      font-family: var(--font-sans);
+      font-family: var(--font-serif);
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+    }
+
+    /* 极淡胶片颗粒底纹装饰 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
     .editorial-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 11px;
-      letter-spacing: 0.08em;
+      font-size: 13px;
+      letter-spacing: 0.1em;
       color: var(--text-muted);
       padding: 18px 0;
     }
@@ -46,17 +57,22 @@
     .editorial-bar-right {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
+    }
+
+    .accent-star {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.45);
     }
 
     .pill-tag {
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid var(--line-strong);
       border-radius: 999px;
-      padding: 2px 14px;
-      font-size: 11px;
+      padding: 1px 16px;
+      font-size: 13px;
+      font-style: italic;
       color: var(--text-main);
       letter-spacing: 0.12em;
-      font-family: var(--font-serif);
     }
 
     .container {
@@ -68,7 +84,7 @@
     /* ================= 1. 首屏氛围封面 ================= */
     .hero {
       position: relative;
-      min-height: 76vh;
+      min-height: 80vh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -81,7 +97,7 @@
       background-image: url('images/cover.jpg');
       background-size: cover;
       background-position: center 35%;
-      filter: grayscale(100%) contrast(1.08) brightness(0.48);
+      filter: grayscale(100%) contrast(1.08) brightness(0.46);
       z-index: 0;
     }
 
@@ -102,12 +118,11 @@
 
     .hero-center {
       text-align: center;
-      padding: 80px 20px 60px;
+      padding: 80px 20px 48px;
     }
 
     .hero-title {
-      font-family: var(--font-serif);
-      font-size: clamp(56px, 9vw, 108px);
+      font-size: clamp(60px, 9.5vw, 112px);
       font-weight: 300;
       letter-spacing: 0.04em;
       line-height: 1;
@@ -116,24 +131,40 @@
     }
 
     .hero-subtitle {
-      font-family: var(--font-serif);
-      font-size: clamp(20px, 2.8vw, 32px);
+      font-size: clamp(22px, 3vw, 34px);
       font-weight: 300;
+      font-style: italic;
       letter-spacing: 0.08em;
       color: rgba(255, 255, 255, 0.88);
     }
 
+    /* 首屏极细垂线装饰 */
+    .hero-line {
+      width: 1px;
+      height: 52px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.45), transparent);
+      margin: 36px auto 0;
+    }
+
     /* ================= 2. 个人简介区 ================= */
-    .profile-section { padding: 56px 0 96px; }
+    .profile-section { padding: 64px 0 104px; }
 
     .section-cn-heading {
-      font-family: var(--font-serif);
-      font-size: 28px;
+      font-size: 30px;
       font-weight: 300;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.22em;
       text-align: center;
       color: var(--text-main);
       margin-bottom: 64px;
+    }
+
+    .section-cn-heading::before,
+    .section-cn-heading::after {
+      content: "✦";
+      font-size: 10px;
+      color: var(--text-muted);
+      margin: 0 18px;
+      vertical-align: middle;
     }
 
     .profile-layout {
@@ -145,12 +176,35 @@
       align-items: center;
     }
 
+    /* 画廊四角细框装饰 */
+    .avatar-wrap {
+      position: relative;
+      padding: 10px;
+    }
+    .avatar-wrap::before,
+    .avatar-wrap::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: var(--line-strong);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .avatar-wrap::before {
+      top: 0; left: 0;
+      border-width: 1px 0 0 1px;
+    }
+    .avatar-wrap::after {
+      bottom: 0; right: 0;
+      border-width: 0 1px 1px 0;
+    }
+
     .avatar-frame {
       width: 100%;
       aspect-ratio: 3 / 4;
       background-color: var(--surface);
       overflow: hidden;
-      border: 1px solid var(--line);
     }
 
     .avatar-frame img {
@@ -166,22 +220,23 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 300;
+      letter-spacing: 0.04em;
       color: var(--text-sub);
     }
 
     .profile-id {
-      font-size: 18px;
+      font-size: 24px;
       color: var(--text-main);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       margin-bottom: 4px;
     }
 
-    .profile-row { display: flex; flex-direction: column; gap: 4px; }
+    .profile-row { display: flex; flex-direction: column; gap: 6px; }
 
     .profile-group {
-      padding-top: 12px;
+      padding-top: 14px;
       border-top: 1px solid var(--line);
       display: flex;
       flex-direction: column;
@@ -191,7 +246,7 @@
     .profile-label {
       color: var(--text-muted);
       margin-right: 8px;
-      font-size: 13px;
+      font-size: 15px;
     }
 
     .profile-details a,
@@ -213,28 +268,21 @@
     .copy-btn:hover { border-bottom-color: #ffffff; }
 
     .copy-tip {
-      font-size: 11px;
+      font-size: 13px;
+      font-style: italic;
       color: var(--text-muted);
       margin-left: 8px;
     }
 
-    /* ================= 3. 作品集通用样式 ================= */
+    /* ================= 3. 作品集通用样式（全竖屏） ================= */
     .editorial-spread {
       position: relative;
       border-top: 1px solid var(--line);
       padding: 20px 0 36px;
-      margin-bottom: 72px;
+      margin-bottom: 80px;
     }
 
     .photo-card { cursor: pointer; }
-
-    .photo-caption-top {
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-      height: 16px;
-    }
 
     .photo-box {
       width: 100%;
@@ -256,7 +304,7 @@
       opacity: 0.88;
     }
 
-    /* 版式 A：三联剧照 (3张) */
+    /* 版式 A：三联竖图 (3张, 3:4) */
     .triptych-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -265,7 +313,7 @@
     }
     .triptych-grid .photo-box { aspect-ratio: 3 / 4; }
 
-    /* 版式 B：杂志双图 + 右侧衬线大字与参数 (2张) */
+    /* 版式 B：杂志双竖图 + 右侧大字参数 (2张, 3:4) */
     .feature-spread {
       display: grid;
       grid-template-columns: 1fr 1fr 250px;
@@ -273,19 +321,20 @@
       padding: 36px 0 44px;
       align-items: stretch;
     }
-    .feature-spread .photo-box { aspect-ratio: 4 / 5; }
+    .feature-spread .photo-box { aspect-ratio: 3 / 4; }
 
     .spread-aside {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding-left: 16px;
+      padding-left: 18px;
+      border-left: 1px solid var(--line);
     }
 
     .spread-big-code {
-      font-family: var(--font-serif);
-      font-size: 62px;
+      font-size: 64px;
       font-weight: 300;
+      font-style: italic;
       line-height: 0.95;
       letter-spacing: 0.02em;
       color: var(--text-main);
@@ -294,65 +343,62 @@
     .spread-slash {
       width: 36px;
       height: 1px;
-      background-color: rgba(255, 255, 255, 0.5);
+      background-color: rgba(255, 255, 255, 0.45);
       transform: rotate(-45deg);
       transform-origin: left center;
       margin: 44px 0 24px 6px;
     }
 
     .spread-notes {
-      font-size: 12px;
+      font-size: 14px;
       color: var(--text-sub);
       font-weight: 300;
       line-height: 2;
+      letter-spacing: 0.04em;
     }
-    .spread-notes .muted { color: var(--text-muted); }
+    .spread-notes .muted { color: var(--text-sub); }
 
-    /* 版式 C：四连胶片长条 (4张) */
+    /* 版式 C：四连胶片竖条 (4张, 2:3) */
     .quad-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      gap: 18px;
       padding: 36px 0 44px;
     }
     .quad-grid .photo-box { aspect-ratio: 2 / 3; }
 
-    /* 版式 D：一大两小非对称画幅 (3张) */
-    .asymmetric-grid {
+    /* 版式 D：错落三联竖图 (3张, 3:4，中间微错位增加画册呼吸感) */
+    .staggered-grid {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 24px;
-      padding: 36px 0 44px;
-      align-items: stretch;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      padding: 36px 0 76px;
+      align-items: start;
     }
-    .asymmetric-main .photo-box {
-      height: 100%;
-      min-height: 520px;
+    .staggered-grid .photo-box { aspect-ratio: 3 / 4; }
+    .staggered-grid .photo-card:nth-child(2) {
+      transform: translateY(36px);
     }
-    .asymmetric-stack {
-      display: grid;
-      grid-template-rows: 1fr 1fr;
-      gap: 24px;
-    }
-    .asymmetric-stack .photo-box { aspect-ratio: 4 / 3; height: 100%; }
 
-    /* 版式 E：双宽幅终场定格 (2张) */
-    .finale-grid {
+    /* 版式 E：双竖幅终场定格 (2张, 3:4 居中大气呈现) */
+    .duet-grid {
+      max-width: 820px;
+      margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
+      gap: 36px;
       padding: 36px 0 44px;
     }
-    .finale-grid .photo-box { aspect-ratio: 3 / 2; }
+    .duet-grid .photo-box { aspect-ratio: 3 / 4; }
 
     footer {
       border-top: 1px solid var(--line);
-      padding: 32px 0 56px;
+      padding: 36px 0 60px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 11px;
-      letter-spacing: 0.1em;
+      font-size: 13px;
+      letter-spacing: 0.12em;
       color: var(--text-muted);
     }
 
@@ -380,8 +426,8 @@
       position: absolute;
       top: 24px;
       left: 32px;
-      font-family: var(--font-serif);
-      font-size: 15px;
+      font-size: 16px;
+      font-style: italic;
       letter-spacing: 0.14em;
       color: var(--text-sub);
     }
@@ -408,7 +454,7 @@
       background: none;
       border: none;
       color: rgba(255, 255, 255, 0.55);
-      font-size: 32px;
+      font-size: 36px;
       font-weight: 300;
       cursor: pointer;
       padding: 20px 16px;
@@ -422,21 +468,27 @@
     /* 手机端自适应 */
     @media (max-width: 900px) {
       .container { padding: 0 20px; }
-      .profile-layout { grid-template-columns: 1fr; gap: 36px; max-width: 360px; }
-      .triptych-grid, .feature-spread, .asymmetric-grid, .finale-grid {
+      .profile-layout { grid-template-columns: 1fr; gap: 36px; max-width: 340px; }
+      .triptych-grid, .feature-spread, .staggered-grid, .duet-grid {
         grid-template-columns: 1fr;
         gap: 28px;
       }
+      .staggered-grid { padding-bottom: 44px; }
+      .staggered-grid .photo-card:nth-child(2) { transform: none; }
       .quad-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 14px;
       }
-      .asymmetric-main .photo-box { min-height: auto; aspect-ratio: 3 / 4; }
-      .spread-aside { padding-left: 0; padding-top: 8px; }
+      .spread-aside {
+        padding-left: 0;
+        padding-top: 20px;
+        border-left: none;
+        border-top: 1px solid var(--line);
+      }
       .spread-big-code { font-size: 48px; }
       .editorial-bar-right { gap: 12px; }
       .lightbox { padding: 20px; }
-      .lb-nav { font-size: 24px; padding: 12px; }
+      .lb-nav { font-size: 26px; padding: 12px; }
       footer { flex-direction: column; gap: 10px; text-align: center; }
     }
   </style>
@@ -456,10 +508,11 @@
     <div class="hero-center">
       <h1 class="hero-title">Portfolio</h1>
       <p class="hero-subtitle">of stage photography</p>
+      <div class="hero-line"></div>
     </div>
     <div class="container hero-bottom">
       <div class="editorial-bar">
-        <span>01 — 25</span><span>Through the Lens</span><span>—— Stage</span>
+        <span>01 — 25</span><span class="accent-star">✦</span><span>—— Stage</span>
       </div>
     </div>
   </section>
@@ -469,8 +522,10 @@
     <section class="profile-section" id="about">
       <h2 class="section-cn-heading">个人简介</h2>
       <div class="profile-layout">
-        <div class="avatar-frame">
-          <img src="images/avatar.jpg" alt="Sadie 个人照" />
+        <div class="avatar-wrap">
+          <div class="avatar-frame">
+            <img src="images/avatar.jpg" alt="Sadie 个人照" />
+          </div>
         </div>
         <div class="profile-details">
           <div class="profile-id">ID: Sadie</div>
@@ -496,12 +551,12 @@
       </div>
     </section>
 
-    <!-- 3. 25张作品集自动渲染容器 -->
+    <!-- 3. 25张全竖屏作品集自动渲染容器 -->
     <main id="gallery-root"></main>
 
     <footer>
       <span>© 2026 Sadie · Live & Stage Photography</span>
-      <span>Shanghai, China</span>
+      <span>✦ Seoul / Shanghai</span>
     </footer>
   </div>
 
@@ -516,12 +571,12 @@
 
   <script>
     // =========================================================================
-    // 【25 张精选集配置清单】
-    // 5 种版式：triptych(3张) / feature(2张+参数) / quad(4张长条) / asymmetric(1大2小) / finale(2张宽幅)
+    // 【25 张全竖屏精选集配置清单】
+    // 5 种纯竖屏版式：triptych(3张) / feature(2张+参数) / quad(4张长条) / staggered(错落3张) / duet(居中2张)
     // 如某张图切头，在对应大括号里加 pos: 'center 0%' 即可微调
     // =========================================================================
     const GALLERY_DATA = [
-      // 01 - 03（三联剧照）
+      // 01 - 03（三联竖图）
       {
         type: 'triptych',
         index: '01.',
@@ -529,12 +584,12 @@
         tag: '→',
         year: '2026',
         photos: [
-          { file: '01.jpg', caption: 'moment spun' },
-          { file: '02.jpg', caption: 'light to meet' },
-          { file: '03.jpg', caption: 'into the haze' }
+          { file: '01.jpg' },
+          { file: '02.jpg' },
+          { file: '03.jpg' }
         ]
       },
-      // 04 - 05（杂志双图 + 参数）
+      // 04 - 05（杂志双竖图 + 参数）
       {
         type: 'feature',
         index: '02.',
@@ -549,7 +604,7 @@
           { file: '05.jpg' }
         ]
       },
-      // 06 - 09（四连胶片长条）
+      // 06 - 09（四连胶片竖条）
       {
         type: 'quad',
         index: '03.',
@@ -557,18 +612,18 @@
         tag: '06—09',
         year: '2026',
         photos: [
-          { file: '06.jpg', caption: 'frame 01' },
-          { file: '07.jpg', caption: 'frame 02' },
-          { file: '08.jpg', caption: 'frame 03' },
-          { file: '09.jpg', caption: 'frame 04' }
+          { file: '06.jpg' },
+          { file: '07.jpg' },
+          { file: '08.jpg' },
+          { file: '09.jpg' }
         ]
       },
-      // 10 - 12（一大两小非对称画幅：10为左侧竖大图，11/12为右侧两张横/方图）
+      // 10 - 12（错落三联竖图）
       {
-        type: 'asymmetric',
+        type: 'staggered',
         index: '04.',
         title: '聚光灯下',
-        tag: '→',
+        tag: '✦',
         year: '2026',
         photos: [
           { file: '10.jpg' },
@@ -576,22 +631,22 @@
           { file: '12.jpg' }
         ]
       },
-      // 13 - 14（杂志双图 + 参数）
+      // 13 - 14（杂志双竖图 + 参数）
       {
         type: 'feature',
         index: '05.',
         title: '舞台纪实',
         tag: '2026',
-        code: "SH’26",
+        code: "SL’26",
         time: '2026',
-        location: '上海',
+        location: '首尔',
         gear: '佳能 R6 Mark II + RF 100-500mm',
         photos: [
           { file: '13.jpg' },
           { file: '14.jpg' }
         ]
       },
-      // 15 - 17（三联剧照）
+      // 15 - 17（三联竖图）
       {
         type: 'triptych',
         index: '06.',
@@ -599,12 +654,12 @@
         tag: '→',
         year: '2026',
         photos: [
-          { file: '15.jpg', caption: 'silhouette' },
-          { file: '16.jpg', caption: 'stage breath' },
-          { file: '17.jpg', caption: 'afterglow' }
+          { file: '15.jpg' },
+          { file: '16.jpg' },
+          { file: '17.jpg' }
         ]
       },
-      // 18 - 21（四连胶片长条）
+      // 18 - 21（四连胶片竖条）
       {
         type: 'quad',
         index: '07.',
@@ -612,13 +667,13 @@
         tag: '18—21',
         year: '2026',
         photos: [
-          { file: '18.jpg', caption: 'pulse' },
-          { file: '19.jpg', caption: 'echo' },
-          { file: '20.jpg', caption: 'haze' },
-          { file: '21.jpg', caption: 'encore' }
+          { file: '18.jpg' },
+          { file: '19.jpg' },
+          { file: '20.jpg' },
+          { file: '21.jpg' }
         ]
       },
-      // 22 - 23（杂志双图 + 参数）
+      // 22 - 23（杂志双竖图 + 参数）
       {
         type: 'feature',
         index: '08.',
@@ -626,28 +681,28 @@
         tag: '2026',
         code: "EN’26",
         time: '2026',
-        location: '上海',
+        location: '首尔',
         gear: '佳能 R6 Mark II + RF 100-400mm',
         photos: [
           { file: '22.jpg' },
           { file: '23.jpg' }
         ]
       },
-      // 24 - 25（双宽幅终场：适合放两张氛围感强的横图或全景舞台照）
+      // 24 - 25（双竖幅终场）
       {
-        type: 'finale',
+        type: 'duet',
         index: '09.',
         title: '终场落幕',
         tag: 'FINALE',
         year: '2026',
         photos: [
-          { file: '24.jpg', caption: 'curtain call' },
-          { file: '25.jpg', caption: 'until next stage' }
+          { file: '24.jpg' },
+          { file: '25.jpg' }
         ]
       }
     ];
 
-    // 自动渲染 5 种版式
+    // 自动渲染 5 种纯竖屏版式
     const galleryRoot = document.getElementById('gallery-root');
     const allImages = [];
 
@@ -663,7 +718,7 @@
         <div class="editorial-bar">
           <div class="editorial-bar-left"><span>${group.index}</span><span>${group.title}</span></div>
           <div class="pill-tag">${group.tag}</div>
-          <div class="editorial-bar-right"><span>/keep exploring</span><span>/keep records</span></div>
+          <div class="editorial-bar-right"><span class="accent-star">✦</span><span>/keep records</span></div>
         </div>
       `;
       const bottomBar = `
@@ -675,31 +730,7 @@
 
       let bodyHtml = '';
 
-      if (group.type === 'triptych' || group.type === 'quad' || group.type === 'finale') {
-        const gridClass = group.type === 'triptych' ? 'triptych-grid' : (group.type === 'quad' ? 'quad-grid' : 'finale-grid');
-        bodyHtml = `
-          <div class="${gridClass}">
-            ${group.photos.map(p => `
-              <article class="photo-card">
-                <div class="photo-caption-top">${p.caption || ''}</div>
-                <div class="photo-box">${renderImg(p)}</div>
-              </article>
-            `).join('')}
-          </div>
-        `;
-      } else if (group.type === 'asymmetric') {
-        bodyHtml = `
-          <div class="asymmetric-grid">
-            <article class="photo-card asymmetric-main">
-              <div class="photo-box">${renderImg(group.photos[0])}</div>
-            </article>
-            <div class="asymmetric-stack">
-              <article class="photo-card"><div class="photo-box">${renderImg(group.photos[1])}</div></article>
-              <article class="photo-card"><div class="photo-box">${renderImg(group.photos[2])}</div></article>
-            </div>
-          </div>
-        `;
-      } else if (group.type === 'feature') {
+      if (group.type === 'feature') {
         bodyHtml = `
           <div class="feature-spread">
             ${group.photos.map(p => `
@@ -718,6 +749,20 @@
                 </p>
               </div>
             </aside>
+          </div>
+        `;
+      } else {
+        const gridMap = {
+          triptych: 'triptych-grid',
+          quad: 'quad-grid',
+          staggered: 'staggered-grid',
+          duet: 'duet-grid'
+        };
+        bodyHtml = `
+          <div class="${gridMap[group.type]}">
+            ${group.photos.map(p => `
+              <article class="photo-card"><div class="photo-box">${renderImg(p)}</div></article>
+            `).join('')}
           </div>
         `;
       }
