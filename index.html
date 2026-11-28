@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sadie | Portfolio of Stage Photography</title>
-  <!-- 引入高对比衬线体与宋体，断网或加载慢时会自动回退到系统宋体与 Georgia -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@300;400&family=Noto+Serif+SC:wght@300;400&display=swap" rel="stylesheet" />
@@ -21,15 +20,8 @@
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--bg);
@@ -40,7 +32,6 @@
       overflow-x: hidden;
     }
 
-    /* 通用杂志风顶底微信息栏 */
     .editorial-bar {
       display: flex;
       justify-content: space-between;
@@ -84,12 +75,10 @@
       overflow: hidden;
     }
 
-    /* 封面背景图：黑白低明度 + 底部自然渐隐到纯黑 */
     .hero-bg {
       position: absolute;
       inset: 0;
-      /* 替换为你自己的横版舞台照，例如 url('images/cover.jpg') */
-      background-image: url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1800&q=85');
+      background-image: url('images/cover.jpg');
       background-size: cover;
       background-position: center 35%;
       filter: grayscale(100%) contrast(1.08) brightness(0.48);
@@ -109,9 +98,7 @@
       );
     }
 
-    .hero-top,
-    .hero-center,
-    .hero-bottom {
+    .hero-top, .hero-center, .hero-bottom {
       position: relative;
       z-index: 1;
     }
@@ -140,9 +127,7 @@
     }
 
     /* ================= 2. 个人简介区 ================= */
-    .profile-section {
-      padding: 56px 0 112px;
-    }
+    .profile-section { padding: 56px 0 112px; }
 
     .section-cn-heading {
       font-family: var(--font-serif);
@@ -175,6 +160,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 15%;
       display: block;
       filter: grayscale(15%);
     }
@@ -195,11 +181,7 @@
       margin-bottom: 4px;
     }
 
-    .profile-row {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    .profile-row { display: flex; flex-direction: column; gap: 4px; }
 
     .profile-group {
       padding-top: 12px;
@@ -231,9 +213,7 @@
     }
 
     .profile-details a:hover,
-    .copy-btn:hover {
-      border-bottom-color: #ffffff;
-    }
+    .copy-btn:hover { border-bottom-color: #ffffff; }
 
     .copy-tip {
       font-size: 11px;
@@ -241,7 +221,7 @@
       margin-left: 8px;
     }
 
-    /* ================= 3. 作品集区块（画册质感） ================= */
+    /* ================= 3. 作品集区块 ================= */
     .editorial-spread {
       position: relative;
       border-top: 1px solid var(--line);
@@ -249,7 +229,6 @@
       margin-bottom: 72px;
     }
 
-    /* 区块 01：三联舞台剧照（每屏 3 张） */
     .triptych-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -257,9 +236,7 @@
       padding: 40px 0 48px;
     }
 
-    .photo-card {
-      cursor: pointer;
-    }
+    .photo-card { cursor: pointer; }
 
     .photo-caption-top {
       font-size: 10px;
@@ -280,7 +257,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 15%;
+      object-position: center 15%; /* 全局防切头设置 */
       display: block;
       transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
     }
@@ -290,7 +267,6 @@
       opacity: 0.88;
     }
 
-    /* 区块 02：杂志风双图 + 右侧衬线大字与注释 */
     .feature-spread {
       display: grid;
       grid-template-columns: 1fr 1fr 260px;
@@ -299,9 +275,7 @@
       align-items: stretch;
     }
 
-    .feature-spread .photo-box {
-      aspect-ratio: 4 / 5;
-    }
+    .feature-spread .photo-box { aspect-ratio: 4 / 5; }
 
     .spread-aside {
       display: flex;
@@ -332,18 +306,11 @@
       font-size: 12px;
       color: var(--text-sub);
       font-weight: 300;
-      line-height: 1.9;
+      line-height: 2;
     }
 
-    .spread-notes p {
-      margin-bottom: 12px;
-    }
+    .spread-notes .muted { color: var(--text-muted); }
 
-    .spread-notes .muted {
-      color: var(--text-muted);
-    }
-
-    /* 页脚 */
     footer {
       border-top: 1px solid var(--line);
       padding: 32px 0 56px;
@@ -368,9 +335,7 @@
       cursor: zoom-out;
     }
 
-    .lightbox.active {
-      display: flex;
-    }
+    .lightbox.active { display: flex; }
 
     .lightbox img {
       max-width: 92vw;
@@ -378,36 +343,14 @@
       object-fit: contain;
     }
 
-    /* 手机端自适应 */
     @media (max-width: 900px) {
-      .container {
-        padding: 0 20px;
-      }
-      .profile-layout {
-        grid-template-columns: 1fr;
-        gap: 36px;
-        max-width: 360px;
-      }
-      .triptych-grid,
-      .feature-spread {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-      .spread-aside {
-        padding-left: 0;
-        padding-top: 12px;
-      }
-      .spread-big-code {
-        font-size: 48px;
-      }
-      .editorial-bar-right {
-        gap: 12px;
-      }
-      footer {
-        flex-direction: column;
-        gap: 10px;
-        text-align: center;
-      }
+      .container { padding: 0 20px; }
+      .profile-layout { grid-template-columns: 1fr; gap: 36px; max-width: 360px; }
+      .triptych-grid, .feature-spread { grid-template-columns: 1fr; gap: 32px; }
+      .spread-aside { padding-left: 0; padding-top: 12px; }
+      .spread-big-code { font-size: 48px; }
+      .editorial-bar-right { gap: 12px; }
+      footer { flex-direction: column; gap: 10px; text-align: center; }
     }
   </style>
 </head>
@@ -416,30 +359,20 @@
   <!-- 1. 首屏氛围封面 -->
   <section class="hero">
     <div class="hero-bg"></div>
-
     <div class="container hero-top">
       <div class="editorial-bar">
-        <div class="editorial-bar-left">
-          <span>Photography Collection</span>
-        </div>
+        <div class="editorial-bar-left"><span>Photography Collection</span></div>
         <div class="pill-tag">2026</div>
-        <div class="editorial-bar-right">
-          <span>/keep exploring</span>
-          <span>/keep records</span>
-        </div>
+        <div class="editorial-bar-right"><span>/keep exploring</span><span>/keep records</span></div>
       </div>
     </div>
-
     <div class="hero-center">
       <h1 class="hero-title">Portfolio</h1>
       <p class="hero-subtitle">of stage photography</p>
     </div>
-
     <div class="container hero-bottom">
       <div class="editorial-bar">
-        <span>01.</span>
-        <span>Through the Lens</span>
-        <span>—— Stage</span>
+        <span>01.</span><span>Through the Lens</span><span>—— Stage</span>
       </div>
     </div>
   </section>
@@ -448,24 +381,19 @@
     <!-- 2. 个人简介 -->
     <section class="profile-section" id="about">
       <h2 class="section-cn-heading">个人简介</h2>
-
       <div class="profile-layout">
-        <!-- 个人照片位：可替换为 images/avatar.jpg -->
         <div class="avatar-frame">
-          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80" alt="Sadie 个人照" />
+          <img src="images/avatar.jpg" alt="Sadie 个人照" />
         </div>
-
         <div class="profile-details">
           <div class="profile-id">ID: Sadie</div>
           <div><span class="profile-label">base：</span>上海</div>
-
           <div class="profile-group">
             <div class="profile-row">
               <div><span class="profile-label">使用设备：</span>佳能 R6 Mark II / R7 / R50</div>
               <div><span class="profile-label">镜头：</span>EF 100-400mm / RF 100-500mm / RF 100-400mm</div>
             </div>
           </div>
-
           <div class="profile-group">
             <div>
               <span class="profile-label">邮箱：</span>
@@ -481,100 +409,8 @@
       </div>
     </section>
 
-    <!-- 3. 作品集区块 01：三联画廊 -->
-    <section class="editorial-spread">
-      <div class="editorial-bar">
-        <div class="editorial-bar-left">
-          <span>01.</span>
-          <span>演出舞台</span>
-        </div>
-        <div class="pill-tag">→</div>
-        <div class="editorial-bar-right">
-          <span>/keep exploring</span>
-          <span>/keep records</span>
-        </div>
-      </div>
-
-      <div class="triptych-grid">
-        <!-- 替换为 images/01.jpg -->
-        <article class="photo-card">
-          <div class="photo-caption-top">moment spun</div>
-          <div class="photo-box">
-            <img src="images/01.jpg" alt="舞台作品 01" />
-          </div>
-        </article>
-
-        <!-- 替换为 images/02.jpg -->
-        <article class="photo-card">
-          <div class="photo-caption-top">light to meet</div>
-          <div class="photo-box">
-            <img src="images/02.jpg" alt="舞台作品 02" />
-          </div>
-        </article>
-
-        <!-- 替换为 images/03.jpg -->
-        <article class="photo-card">
-          <div class="photo-caption-top">into the haze</div>
-          <div class="photo-box">
-            <img src="images/03.jpg" alt="舞台作品 03" />
-          </div>
-        </article>
-      </div>
-
-      <div class="editorial-bar">
-        <span>2026</span>
-        <span>—— Photography</span>
-      </div>
-    </section>
-
-    <!-- 4. 作品集区块 02：杂志双图 + 编号注释 -->
-    <section class="editorial-spread">
-      <div class="editorial-bar">
-        <div class="editorial-bar-left">
-          <span>02.</span>
-          <span>现场特写</span>
-        </div>
-        <div class="pill-tag">2026</div>
-        <div class="editorial-bar-right">
-          <span>/stage light</span>
-          <span>/live archive</span>
-        </div>
-      </div>
-
-      <div class="feature-spread">
-        <!-- 替换为 images/04.jpg -->
-        <article class="photo-card">
-          <div class="photo-box">
-            <img src="images/04.jpg" alt="舞台作品 04" />
-          </div>
-        </article>
-
-        <!-- 替换为 images/05.jpg -->
-        <article class="photo-card">
-          <div class="photo-box">
-            <img src="images/05.jpg" alt="舞台作品 05" />
-          </div>
-        </article>
-
-        <aside class="spread-aside">
-          <div>
-            <div class="spread-big-code">LV’26</div>
-            <div class="spread-slash"></div>
-          </div>
-
-          <div class="spread-notes">
-            <p class="muted">
-              拍摄时间：2026<br />
-              拍摄地点：首尔<br />
-              拍摄设备：佳能 R6 Mark II + RF 100-500mm
-            </p>
-          </div>
-
-      <div class="editorial-bar">
-        <span>02</span>
-        <span>—— Photography</span>
-      </div>
-    </section>
+    <!-- 3. 作品集自动渲染容器（不要手动改这里，改最底部的 GALLERY_DATA 清单即可） -->
+    <main id="gallery-root"></main>
 
     <footer>
       <span>© 2026 Sadie · Live & Stage Photography</span>
@@ -588,29 +424,186 @@
   </div>
 
   <script>
-    // 点击照片放大预览
+    // =========================================================================
+    // 【照片配置清单】以后增删照片、改文字、调头顶裁剪位置，只改这里！
+    // type: 'triptych' 代表三联剧照（放3张）；'feature' 代表杂志双图+参数（放2张）
+    // pos:  可选，不写默认 center 15%；如果某张图切头，写 pos: 'center 0%'
+    // =========================================================================
+    const GALLERY_DATA = [
+      // 第 1 组（01 - 03）
+      {
+        type: 'triptych',
+        index: '01.',
+        title: '演出舞台',
+        tag: '→',
+        year: '2026',
+        photos: [
+          { file: '01.jpg', caption: 'moment spun' },
+          { file: '02.jpg', caption: 'light to meet' },
+          { file: '03.jpg', caption: 'into the haze' }
+        ]
+      },
+      // 第 2 组（04 - 05）
+      {
+        type: 'feature',
+        index: '02.',
+        title: '现场特写',
+        tag: '2026',
+        code: "LV’26",
+        time: '2026',
+        location: '首尔',
+        gear: '佳能 R6 Mark II + RF 100-500mm',
+        photos: [
+          { file: '04.jpg' },
+          { file: '05.jpg' }
+        ]
+      },
+      // 第 3 组（06 - 08）
+      {
+        type: 'triptych',
+        index: '03.',
+        title: '光影瞬间',
+        tag: '→',
+        year: '2026',
+        photos: [
+          { file: '06.jpg', caption: 'spotlight' },
+          { file: '07.jpg', caption: 'stage breath' },
+          { file: '08.jpg', caption: 'encore' }
+        ]
+      },
+      // 第 4 组（09 - 10）
+      {
+        type: 'feature',
+        index: '04.',
+        title: '舞台纪实',
+        tag: '2026',
+        code: "ST’26",
+        time: '2026',
+        location: '上海',
+        gear: '佳能 R6 Mark II + RF 100-500mm',
+        photos: [
+          { file: '09.jpg' },
+          { file: '10.jpg' }
+        ]
+      },
+      // 第 5 组（11 - 13）
+      {
+        type: 'triptych',
+        index: '05.',
+        title: '现场情绪',
+        tag: '→',
+        year: '2026',
+        photos: [
+          { file: '11.jpg', caption: 'silhouette' },
+          { file: '12.jpg', caption: 'haze & glow' },
+          { file: '13.jpg', caption: 'afterglow' }
+        ]
+      },
+      // 第 6 组（14 - 15）
+      {
+        type: 'feature',
+        index: '06.',
+        title: '终场定格',
+        tag: '2026',
+        code: "FN’26",
+        time: '2026',
+        location: '上海',
+        gear: '佳能 R6 Mark II + RF 100-400mm',
+        photos: [
+          { file: '14.jpg' },
+          { file: '15.jpg' }
+        ]
+      }
+    ];
+
+    // 自动渲染画廊（无需修改）
+    const galleryRoot = document.getElementById('gallery-root');
+
+    galleryRoot.innerHTML = GALLERY_DATA.map((group) => {
+      if (group.type === 'triptych') {
+        const cardsHtml = group.photos.map((p) => {
+          const styleAttr = p.pos ? ` style="object-position: ${p.pos};"` : '';
+          return `
+            <article class="photo-card">
+              <div class="photo-caption-top">${p.caption || ''}</div>
+              <div class="photo-box">
+                <img src="images/${p.file}" alt="${p.file}" loading="lazy"${styleAttr} />
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        return `
+          <section class="editorial-spread">
+            <div class="editorial-bar">
+              <div class="editorial-bar-left"><span>${group.index}</span><span>${group.title}</span></div>
+              <div class="pill-tag">${group.tag}</div>
+              <div class="editorial-bar-right"><span>/keep exploring</span><span>/keep records</span></div>
+            </div>
+            <div class="triptych-grid">${cardsHtml}</div>
+            <div class="editorial-bar"><span>${group.year}</span><span>—— Photography</span></div>
+          </section>
+        `;
+      } else {
+        const cardsHtml = group.photos.map((p) => {
+          const styleAttr = p.pos ? ` style="object-position: ${p.pos};"` : '';
+          return `
+            <article class="photo-card">
+              <div class="photo-box">
+                <img src="images/${p.file}" alt="${p.file}" loading="lazy"${styleAttr} />
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        return `
+          <section class="editorial-spread">
+            <div class="editorial-bar">
+              <div class="editorial-bar-left"><span>${group.index}</span><span>${group.title}</span></div>
+              <div class="pill-tag">${group.tag}</div>
+              <div class="editorial-bar-right"><span>/stage light</span><span>/live archive</span></div>
+            </div>
+            <div class="feature-spread">
+              ${cardsHtml}
+              <aside class="spread-aside">
+                <div>
+                  <div class="spread-big-code">${group.code}</div>
+                  <div class="spread-slash"></div>
+                </div>
+                <div class="spread-notes">
+                  <p class="muted">
+                    拍摄时间：${group.time}<br />
+                    拍摄地点：${group.location}<br />
+                    拍摄设备：${group.gear}
+                  </p>
+                </div>
+              </aside>
+            </div>
+            <div class="editorial-bar"><span>${group.index.replace('.', '')}</span><span>—— Photography</span></div>
+          </section>
+        `;
+      }
+    }).join('');
+
+    // 点击查看大图（灯箱）
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
 
-    document.querySelectorAll('.photo-card img').forEach(img => {
-      img.addEventListener('click', () => {
-        lightboxImg.src = img.src;
+    galleryRoot.addEventListener('click', (e) => {
+      if (e.target.tagName === 'IMG') {
+        lightboxImg.src = e.target.src;
         lightbox.classList.add('active');
-      });
+      }
     });
 
-    lightbox.addEventListener('click', () => {
-      lightbox.classList.remove('active');
-    });
-
+    lightbox.addEventListener('click', () => lightbox.classList.remove('active'));
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') lightbox.classList.remove('active');
     });
 
-    // 点击一键复制微信号
+    // 一键复制微信号
     const wechatBtn = document.getElementById('wechat-btn');
     const copyTip = document.getElementById('copy-tip');
-
     wechatBtn.addEventListener('click', () => {
       navigator.clipboard.writeText('_Beyou_tttt').then(() => {
         copyTip.textContent = '已复制';
