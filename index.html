@@ -98,10 +98,7 @@
       );
     }
 
-    .hero-top, .hero-center, .hero-bottom {
-      position: relative;
-      z-index: 1;
-    }
+    .hero-top, .hero-center, .hero-bottom { position: relative; z-index: 1; }
 
     .hero-center {
       text-align: center;
@@ -127,7 +124,7 @@
     }
 
     /* ================= 2. 个人简介区 ================= */
-    .profile-section { padding: 56px 0 112px; }
+    .profile-section { padding: 56px 0 96px; }
 
     .section-cn-heading {
       font-family: var(--font-serif);
@@ -221,19 +218,12 @@
       margin-left: 8px;
     }
 
-    /* ================= 3. 作品集区块 ================= */
+    /* ================= 3. 作品集通用样式 ================= */
     .editorial-spread {
       position: relative;
       border-top: 1px solid var(--line);
       padding: 20px 0 36px;
       margin-bottom: 72px;
-    }
-
-    .triptych-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      padding: 40px 0 48px;
     }
 
     .photo-card { cursor: pointer; }
@@ -248,7 +238,6 @@
 
     .photo-box {
       width: 100%;
-      aspect-ratio: 3 / 4;
       background-color: var(--surface);
       overflow: hidden;
     }
@@ -267,14 +256,23 @@
       opacity: 0.88;
     }
 
+    /* 版式 A：三联剧照 (3张) */
+    .triptych-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding: 36px 0 44px;
+    }
+    .triptych-grid .photo-box { aspect-ratio: 3 / 4; }
+
+    /* 版式 B：杂志双图 + 右侧衬线大字与参数 (2张) */
     .feature-spread {
       display: grid;
-      grid-template-columns: 1fr 1fr 260px;
+      grid-template-columns: 1fr 1fr 250px;
       gap: 24px;
-      padding: 36px 0 48px;
+      padding: 36px 0 44px;
       align-items: stretch;
     }
-
     .feature-spread .photo-box { aspect-ratio: 4 / 5; }
 
     .spread-aside {
@@ -286,7 +284,7 @@
 
     .spread-big-code {
       font-family: var(--font-serif);
-      font-size: 64px;
+      font-size: 62px;
       font-weight: 300;
       line-height: 0.95;
       letter-spacing: 0.02em;
@@ -308,8 +306,44 @@
       font-weight: 300;
       line-height: 2;
     }
-
     .spread-notes .muted { color: var(--text-muted); }
+
+    /* 版式 C：四连胶片长条 (4张) */
+    .quad-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding: 36px 0 44px;
+    }
+    .quad-grid .photo-box { aspect-ratio: 2 / 3; }
+
+    /* 版式 D：一大两小非对称画幅 (3张) */
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      padding: 36px 0 44px;
+      align-items: stretch;
+    }
+    .asymmetric-main .photo-box {
+      height: 100%;
+      min-height: 520px;
+    }
+    .asymmetric-stack {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 24px;
+    }
+    .asymmetric-stack .photo-box { aspect-ratio: 4 / 3; height: 100%; }
+
+    /* 版式 E：双宽幅终场定格 (2张) */
+    .finale-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      padding: 36px 0 44px;
+    }
+    .finale-grid .photo-box { aspect-ratio: 3 / 2; }
 
     footer {
       border-top: 1px solid var(--line);
@@ -322,7 +356,7 @@
       color: var(--text-muted);
     }
 
-    /* 灯箱大图预览 */
+    /* ================= 4. 升级版灯箱（支持左右翻页） ================= */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -331,25 +365,78 @@
       align-items: center;
       justify-content: center;
       z-index: 1000;
-      padding: 28px;
-      cursor: zoom-out;
+      padding: 40px 64px;
     }
-
     .lightbox.active { display: flex; }
 
     .lightbox img {
-      max-width: 92vw;
-      max-height: 88vh;
+      max-width: 86vw;
+      max-height: 84vh;
       object-fit: contain;
+      user-select: none;
     }
 
+    .lb-counter {
+      position: absolute;
+      top: 24px;
+      left: 32px;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      letter-spacing: 0.14em;
+      color: var(--text-sub);
+    }
+
+    .lb-close {
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-size: 28px;
+      font-weight: 300;
+      cursor: pointer;
+      padding: 4px 10px;
+      transition: color 0.2s;
+    }
+    .lb-close:hover { color: #ffffff; }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 32px;
+      font-weight: 300;
+      cursor: pointer;
+      padding: 20px 16px;
+      transition: color 0.2s;
+      user-select: none;
+    }
+    .lb-nav:hover { color: #ffffff; }
+    .lb-prev { left: 12px; }
+    .lb-next { right: 12px; }
+
+    /* 手机端自适应 */
     @media (max-width: 900px) {
       .container { padding: 0 20px; }
       .profile-layout { grid-template-columns: 1fr; gap: 36px; max-width: 360px; }
-      .triptych-grid, .feature-spread { grid-template-columns: 1fr; gap: 32px; }
-      .spread-aside { padding-left: 0; padding-top: 12px; }
+      .triptych-grid, .feature-spread, .asymmetric-grid, .finale-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .quad-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .asymmetric-main .photo-box { min-height: auto; aspect-ratio: 3 / 4; }
+      .spread-aside { padding-left: 0; padding-top: 8px; }
       .spread-big-code { font-size: 48px; }
       .editorial-bar-right { gap: 12px; }
+      .lightbox { padding: 20px; }
+      .lb-nav { font-size: 24px; padding: 12px; }
       footer { flex-direction: column; gap: 10px; text-align: center; }
     }
   </style>
@@ -361,7 +448,7 @@
     <div class="hero-bg"></div>
     <div class="container hero-top">
       <div class="editorial-bar">
-        <div class="editorial-bar-left"><span>Photography Collection</span></div>
+        <div class="editorial-bar-left"><span>Selected Archive · 25 Works</span></div>
         <div class="pill-tag">2026</div>
         <div class="editorial-bar-right"><span>/keep exploring</span><span>/keep records</span></div>
       </div>
@@ -372,7 +459,7 @@
     </div>
     <div class="container hero-bottom">
       <div class="editorial-bar">
-        <span>01.</span><span>Through the Lens</span><span>—— Stage</span>
+        <span>01 — 25</span><span>Through the Lens</span><span>—— Stage</span>
       </div>
     </div>
   </section>
@@ -409,7 +496,7 @@
       </div>
     </section>
 
-    <!-- 3. 作品集自动渲染容器（不要手动改这里，改最底部的 GALLERY_DATA 清单即可） -->
+    <!-- 3. 25张作品集自动渲染容器 -->
     <main id="gallery-root"></main>
 
     <footer>
@@ -418,19 +505,23 @@
     </footer>
   </div>
 
-  <!-- 点击查看大图（灯箱） -->
+  <!-- 升级版灯箱大图预览 -->
   <div class="lightbox" id="lightbox">
+    <div class="lb-counter" id="lb-counter">01 / 25</div>
+    <button class="lb-close" id="lb-close" title="关闭">×</button>
+    <button class="lb-nav lb-prev" id="lb-prev" title="上一张">‹</button>
     <img src="" alt="大图预览" id="lightbox-img" />
+    <button class="lb-nav lb-next" id="lb-next" title="下一张">›</button>
   </div>
 
   <script>
     // =========================================================================
-    // 【照片配置清单】以后增删照片、改文字、调头顶裁剪位置，只改这里！
-    // type: 'triptych' 代表三联剧照（放3张）；'feature' 代表杂志双图+参数（放2张）
-    // pos:  可选，不写默认 center 15%；如果某张图切头，写 pos: 'center 0%'
+    // 【25 张精选集配置清单】
+    // 5 种版式：triptych(3张) / feature(2张+参数) / quad(4张长条) / asymmetric(1大2小) / finale(2张宽幅)
+    // 如某张图切头，在对应大括号里加 pos: 'center 0%' 即可微调
     // =========================================================================
     const GALLERY_DATA = [
-      // 第 1 组（01 - 03）
+      // 01 - 03（三联剧照）
       {
         type: 'triptych',
         index: '01.',
@@ -443,7 +534,7 @@
           { file: '03.jpg', caption: 'into the haze' }
         ]
       },
-      // 第 2 组（04 - 05）
+      // 04 - 05（杂志双图 + 参数）
       {
         type: 'feature',
         index: '02.',
@@ -458,147 +549,213 @@
           { file: '05.jpg' }
         ]
       },
-      // 第 3 组（06 - 08）
+      // 06 - 09（四连胶片长条）
       {
-        type: 'triptych',
+        type: 'quad',
         index: '03.',
-        title: '光影瞬间',
+        title: '光影切片',
+        tag: '06—09',
+        year: '2026',
+        photos: [
+          { file: '06.jpg', caption: 'frame 01' },
+          { file: '07.jpg', caption: 'frame 02' },
+          { file: '08.jpg', caption: 'frame 03' },
+          { file: '09.jpg', caption: 'frame 04' }
+        ]
+      },
+      // 10 - 12（一大两小非对称画幅：10为左侧竖大图，11/12为右侧两张横/方图）
+      {
+        type: 'asymmetric',
+        index: '04.',
+        title: '聚光灯下',
         tag: '→',
         year: '2026',
         photos: [
-          { file: '06.jpg', caption: 'spotlight' },
-          { file: '07.jpg', caption: 'stage breath' },
-          { file: '08.jpg', caption: 'encore' }
+          { file: '10.jpg' },
+          { file: '11.jpg' },
+          { file: '12.jpg' }
         ]
       },
-      // 第 4 组（09 - 10）
+      // 13 - 14（杂志双图 + 参数）
       {
         type: 'feature',
-        index: '04.',
+        index: '05.',
         title: '舞台纪实',
         tag: '2026',
-        code: "ST’26",
+        code: "SH’26",
         time: '2026',
         location: '上海',
         gear: '佳能 R6 Mark II + RF 100-500mm',
         photos: [
-          { file: '09.jpg' },
-          { file: '10.jpg' }
+          { file: '13.jpg' },
+          { file: '14.jpg' }
         ]
       },
-      // 第 5 组（11 - 13）
+      // 15 - 17（三联剧照）
       {
         type: 'triptych',
-        index: '05.',
-        title: '现场情绪',
+        index: '06.',
+        title: '情绪张力',
         tag: '→',
         year: '2026',
         photos: [
-          { file: '11.jpg', caption: 'silhouette' },
-          { file: '12.jpg', caption: 'haze & glow' },
-          { file: '13.jpg', caption: 'afterglow' }
+          { file: '15.jpg', caption: 'silhouette' },
+          { file: '16.jpg', caption: 'stage breath' },
+          { file: '17.jpg', caption: 'afterglow' }
         ]
       },
-      // 第 6 组（14 - 15）
+      // 18 - 21（四连胶片长条）
+      {
+        type: 'quad',
+        index: '07.',
+        title: '现场定格',
+        tag: '18—21',
+        year: '2026',
+        photos: [
+          { file: '18.jpg', caption: 'pulse' },
+          { file: '19.jpg', caption: 'echo' },
+          { file: '20.jpg', caption: 'haze' },
+          { file: '21.jpg', caption: 'encore' }
+        ]
+      },
+      // 22 - 23（杂志双图 + 参数）
       {
         type: 'feature',
-        index: '06.',
-        title: '终场定格',
+        index: '08.',
+        title: '安可时刻',
         tag: '2026',
-        code: "FN’26",
+        code: "EN’26",
         time: '2026',
         location: '上海',
         gear: '佳能 R6 Mark II + RF 100-400mm',
         photos: [
-          { file: '14.jpg' },
-          { file: '15.jpg' }
+          { file: '22.jpg' },
+          { file: '23.jpg' }
+        ]
+      },
+      // 24 - 25（双宽幅终场：适合放两张氛围感强的横图或全景舞台照）
+      {
+        type: 'finale',
+        index: '09.',
+        title: '终场落幕',
+        tag: 'FINALE',
+        year: '2026',
+        photos: [
+          { file: '24.jpg', caption: 'curtain call' },
+          { file: '25.jpg', caption: 'until next stage' }
         ]
       }
     ];
 
-    // 自动渲染画廊（无需修改）
+    // 自动渲染 5 种版式
     const galleryRoot = document.getElementById('gallery-root');
+    const allImages = [];
+
+    function renderImg(p) {
+      const idx = allImages.length;
+      allImages.push(`images/${p.file}`);
+      const styleAttr = p.pos ? ` style="object-position: ${p.pos};"` : '';
+      return `<img src="images/${p.file}" alt="${p.file}" loading="lazy" data-idx="${idx}"${styleAttr} />`;
+    }
 
     galleryRoot.innerHTML = GALLERY_DATA.map((group) => {
-      if (group.type === 'triptych') {
-        const cardsHtml = group.photos.map((p) => {
-          const styleAttr = p.pos ? ` style="object-position: ${p.pos};"` : '';
-          return `
-            <article class="photo-card">
-              <div class="photo-caption-top">${p.caption || ''}</div>
-              <div class="photo-box">
-                <img src="images/${p.file}" alt="${p.file}" loading="lazy"${styleAttr} />
-              </div>
-            </article>
-          `;
-        }).join('');
+      const topBar = `
+        <div class="editorial-bar">
+          <div class="editorial-bar-left"><span>${group.index}</span><span>${group.title}</span></div>
+          <div class="pill-tag">${group.tag}</div>
+          <div class="editorial-bar-right"><span>/keep exploring</span><span>/keep records</span></div>
+        </div>
+      `;
+      const bottomBar = `
+        <div class="editorial-bar">
+          <span>${group.year || group.index.replace('.', '')}</span>
+          <span>—— Photography</span>
+        </div>
+      `;
 
-        return `
-          <section class="editorial-spread">
-            <div class="editorial-bar">
-              <div class="editorial-bar-left"><span>${group.index}</span><span>${group.title}</span></div>
-              <div class="pill-tag">${group.tag}</div>
-              <div class="editorial-bar-right"><span>/keep exploring</span><span>/keep records</span></div>
-            </div>
-            <div class="triptych-grid">${cardsHtml}</div>
-            <div class="editorial-bar"><span>${group.year}</span><span>—— Photography</span></div>
-          </section>
+      let bodyHtml = '';
+
+      if (group.type === 'triptych' || group.type === 'quad' || group.type === 'finale') {
+        const gridClass = group.type === 'triptych' ? 'triptych-grid' : (group.type === 'quad' ? 'quad-grid' : 'finale-grid');
+        bodyHtml = `
+          <div class="${gridClass}">
+            ${group.photos.map(p => `
+              <article class="photo-card">
+                <div class="photo-caption-top">${p.caption || ''}</div>
+                <div class="photo-box">${renderImg(p)}</div>
+              </article>
+            `).join('')}
+          </div>
         `;
-      } else {
-        const cardsHtml = group.photos.map((p) => {
-          const styleAttr = p.pos ? ` style="object-position: ${p.pos};"` : '';
-          return `
-            <article class="photo-card">
-              <div class="photo-box">
-                <img src="images/${p.file}" alt="${p.file}" loading="lazy"${styleAttr} />
-              </div>
+      } else if (group.type === 'asymmetric') {
+        bodyHtml = `
+          <div class="asymmetric-grid">
+            <article class="photo-card asymmetric-main">
+              <div class="photo-box">${renderImg(group.photos[0])}</div>
             </article>
-          `;
-        }).join('');
-
-        return `
-          <section class="editorial-spread">
-            <div class="editorial-bar">
-              <div class="editorial-bar-left"><span>${group.index}</span><span>${group.title}</span></div>
-              <div class="pill-tag">${group.tag}</div>
-              <div class="editorial-bar-right"><span>/stage light</span><span>/live archive</span></div>
+            <div class="asymmetric-stack">
+              <article class="photo-card"><div class="photo-box">${renderImg(group.photos[1])}</div></article>
+              <article class="photo-card"><div class="photo-box">${renderImg(group.photos[2])}</div></article>
             </div>
-            <div class="feature-spread">
-              ${cardsHtml}
-              <aside class="spread-aside">
-                <div>
-                  <div class="spread-big-code">${group.code}</div>
-                  <div class="spread-slash"></div>
-                </div>
-                <div class="spread-notes">
-                  <p class="muted">
-                    拍摄时间：${group.time}<br />
-                    拍摄地点：${group.location}<br />
-                    拍摄设备：${group.gear}
-                  </p>
-                </div>
-              </aside>
-            </div>
-            <div class="editorial-bar"><span>${group.index.replace('.', '')}</span><span>—— Photography</span></div>
-          </section>
+          </div>
+        `;
+      } else if (group.type === 'feature') {
+        bodyHtml = `
+          <div class="feature-spread">
+            ${group.photos.map(p => `
+              <article class="photo-card"><div class="photo-box">${renderImg(p)}</div></article>
+            `).join('')}
+            <aside class="spread-aside">
+              <div>
+                <div class="spread-big-code">${group.code}</div>
+                <div class="spread-slash"></div>
+              </div>
+              <div class="spread-notes">
+                <p class="muted">
+                  拍摄时间：${group.time}<br />
+                  拍摄地点：${group.location}<br />
+                  拍摄设备：${group.gear}
+                </p>
+              </div>
+            </aside>
+          </div>
         `;
       }
+
+      return `<section class="editorial-spread">${topBar}${bodyHtml}${bottomBar}</section>`;
     }).join('');
 
-    // 点击查看大图（灯箱）
+    // 升级版灯箱逻辑（支持左右翻页 + 键盘方向键）
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
+    const lbCounter = document.getElementById('lb-counter');
+    let currentIdx = 0;
+
+    function showLightbox(idx) {
+      currentIdx = (idx + allImages.length) % allImages.length;
+      lightboxImg.src = allImages[currentIdx];
+      const curStr = String(currentIdx + 1).padStart(2, '0');
+      const totalStr = String(allImages.length).padStart(2, '0');
+      lbCounter.textContent = `${curStr} / ${totalStr}`;
+      lightbox.classList.add('active');
+    }
 
     galleryRoot.addEventListener('click', (e) => {
-      if (e.target.tagName === 'IMG') {
-        lightboxImg.src = e.target.src;
-        lightbox.classList.add('active');
+      if (e.target.tagName === 'IMG' && e.target.dataset.idx !== undefined) {
+        showLightbox(Number(e.target.dataset.idx));
       }
     });
 
-    lightbox.addEventListener('click', () => lightbox.classList.remove('active'));
+    document.getElementById('lb-prev').addEventListener('click', (e) => { e.stopPropagation(); showLightbox(currentIdx - 1); });
+    document.getElementById('lb-next').addEventListener('click', (e) => { e.stopPropagation(); showLightbox(currentIdx + 1); });
+    document.getElementById('lb-close').addEventListener('click', () => lightbox.classList.remove('active'));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('active'); });
+
     document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('active')) return;
       if (e.key === 'Escape') lightbox.classList.remove('active');
+      if (e.key === 'ArrowLeft') showLightbox(currentIdx - 1);
+      if (e.key === 'ArrowRight') showLightbox(currentIdx + 1);
     });
 
     // 一键复制微信号
