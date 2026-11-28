@@ -302,26 +302,6 @@
       aspect-ratio: 4 / 5;
     }
 
-    .feature-spread.feature-spread-photos {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      padding: 36px 0 48px;
-    }
-
-    .gallery-grid.gallery-grid-two {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .gallery-grid .photo-box,
-    .gallery-grid-two .photo-box {
-      aspect-ratio: 4 / 5;
-    }
-
     .spread-aside {
       display: flex;
       flex-direction: column;
@@ -408,10 +388,7 @@
         max-width: 360px;
       }
       .triptych-grid,
-      .feature-spread,
-      .feature-spread.feature-spread-photos,
-      .gallery-grid,
-      .gallery-grid.gallery-grid-two {
+      .feature-spread {
         grid-template-columns: 1fr;
         gap: 32px;
       }
@@ -444,7 +421,7 @@
         <div class="editorial-bar-left">
           <span>Photography Collection</span>
         </div>
-        <div class="pill-tag">2026 · 首尔</div>
+        <div class="pill-tag">2026</div>
         <div class="editorial-bar-right">
           <span>/keep exploring</span>
           <span>/keep records</span>
@@ -510,7 +487,7 @@
           <span>01.</span>
           <span>演出舞台</span>
         </div>
-        <div class="pill-tag">2026 · 首尔</div>
+        <div class="pill-tag">→</div>
         <div class="editorial-bar-right">
           <span>/keep exploring</span>
           <span>/keep records</span>
@@ -544,7 +521,7 @@
       </div>
 
       <div class="editorial-bar">
-        <span>2026 · 首尔</span>
+        <span>2026</span>
         <span>—— Photography</span>
       </div>
     </section>
@@ -556,14 +533,14 @@
           <span>02.</span>
           <span>现场特写</span>
         </div>
-        <div class="pill-tag">2026 · 首尔</div>
+        <div class="pill-tag">2026</div>
         <div class="editorial-bar-right">
           <span>/stage light</span>
           <span>/live archive</span>
         </div>
       </div>
 
-      <div class="feature-spread feature-spread-photos">
+      <div class="feature-spread">
         <!-- 替换为 images/04.jpg -->
         <article class="photo-card">
           <div class="photo-box">
@@ -577,103 +554,27 @@
             <img src="images/05.jpg" alt="舞台作品 05" />
           </div>
         </article>
+
+        <aside class="spread-aside">
+          <div>
+            <div class="spread-big-code">LV’26</div>
+            <div class="spread-slash"></div>
+          </div>
+
+          <div class="spread-notes">
+            <p class="muted">
+              拍摄时间：2026<br />
+              拍摄地点：上海 / 首尔
+            </p>
+            <p>
+              主题诠释：定格聚光灯与烟雾交织下的情绪张力，在长焦压缩感中保留演出现场最真实的呼吸与光影层次。
+            </p>
+          </div>
+        </aside>
       </div>
 
       <div class="editorial-bar">
         <span>02</span>
-        <span>—— Photography</span>
-      </div>
-    </section>
-
-    <!-- 5. 作品集区块 03：三联照片 -->
-    <section class="editorial-spread">
-      <div class="editorial-bar">
-        <div class="editorial-bar-left">
-          <span>03.</span>
-          <span>首尔现场</span>
-        </div>
-        <div class="pill-tag">2026 · 首尔</div>
-        <div class="editorial-bar-right">
-          <span>/seoul</span>
-          <span>/live archive</span>
-        </div>
-      </div>
-
-      <div class="gallery-grid">
-        <article class="photo-card">
-          <div class="photo-box"><img src="images/01.jpg" alt="首尔作品 01" /></div>
-        </article>
-        <article class="photo-card">
-          <div class="photo-box"><img src="images/02.jpg" alt="首尔作品 02" /></div>
-        </article>
-        <article class="photo-card">
-          <div class="photo-box"><img src="images/03.jpg" alt="首尔作品 03" /></div>
-        </article>
-      </div>
-
-      <div class="editorial-bar">
-        <span>03</span>
-        <span>—— Photography</span>
-      </div>
-    </section>
-
-    <!-- 6. 作品集区块 04：双联照片 -->
-    <section class="editorial-spread">
-      <div class="editorial-bar">
-        <div class="editorial-bar-left">
-          <span>04.</span>
-          <span>首尔现场</span>
-        </div>
-        <div class="pill-tag">2026 · 首尔</div>
-        <div class="editorial-bar-right">
-          <span>/seoul</span>
-          <span>/live archive</span>
-        </div>
-      </div>
-
-      <div class="gallery-grid gallery-grid-two">
-        <article class="photo-card">
-          <div class="photo-box"><img src="images/03.jpg" alt="首尔作品 04" /></div>
-        </article>
-        <article class="photo-card">
-          <div class="photo-box"><img src="images/04.jpg" alt="首尔作品 05" /></div>
-        </article>
-      </div>
-
-      <div class="editorial-bar">
-        <span>04</span>
-        <span>—— Photography</span>
-      </div>
-    </section>
-
-    <!-- 7. 作品集区块 05：三联照片 -->
-    <section class="editorial-spread">
-      <div class="editorial-bar">
-        <div class="editorial-bar-left">
-          <span>05.</span>
-          <span>首尔现场</span>
-        </div>
-        <div class="pill-tag">2026 · 首尔</div>
-        <div class="editorial-bar-right">
-          <span>/seoul</span>
-          <span>/live archive</span>
-        </div>
-      </div>
-
-      <div class="gallery-grid">
-        <article class="photo-card">
-          <div class="photo-box"><img src="images/05.jpg" alt="首尔作品 06" /></div>
-        </article>
-        <article class="photo-card">
-          <div class="photo-box"><img src="images/01.jpg" alt="首尔作品 07" /></div>
-        </article>
-        <article class="photo-card">
-          <div class="photo-box"><img src="images/02.jpg" alt="首尔作品 08" /></div>
-        </article>
-      </div>
-
-      <div class="editorial-bar">
-        <span>05</span>
         <span>—— Photography</span>
       </div>
     </section>
