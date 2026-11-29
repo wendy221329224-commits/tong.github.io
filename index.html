@@ -47,8 +47,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
       font-size: 13px;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       color: var(--text-muted);
       padding: 18px 0;
     }
@@ -58,6 +59,12 @@
       display: flex;
       align-items: center;
       gap: 20px;
+    }
+
+    .shoot-meta {
+      color: var(--text-sub);
+      font-size: 13px;
+      letter-spacing: 0.06em;
     }
 
     .accent-star {
@@ -73,6 +80,7 @@
       font-style: italic;
       color: var(--text-main);
       letter-spacing: 0.12em;
+      flex-shrink: 0;
     }
 
     .container {
@@ -138,7 +146,6 @@
       color: rgba(255, 255, 255, 0.88);
     }
 
-    /* 首屏极细垂线装饰 */
     .hero-line {
       width: 1px;
       height: 52px;
@@ -176,7 +183,6 @@
       align-items: center;
     }
 
-    /* 画廊四角细框装饰 */
     .avatar-wrap {
       position: relative;
       padding: 10px;
@@ -191,14 +197,8 @@
       border-style: solid;
       pointer-events: none;
     }
-    .avatar-wrap::before {
-      top: 0; left: 0;
-      border-width: 1px 0 0 1px;
-    }
-    .avatar-wrap::after {
-      bottom: 0; right: 0;
-      border-width: 0 1px 1px 0;
-    }
+    .avatar-wrap::before { top: 0; left: 0; border-width: 1px 0 0 1px; }
+    .avatar-wrap::after { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
 
     .avatar-frame {
       width: 100%;
@@ -274,7 +274,7 @@
       margin-left: 8px;
     }
 
-    /* ================= 3. 作品集通用样式（全竖屏） ================= */
+    /* ================= 3. 作品集版式（全部对齐，无错落） ================= */
     .editorial-spread {
       position: relative;
       border-top: 1px solid var(--line);
@@ -294,7 +294,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 15%; /* 全局防切头设置 */
+      object-position: center 15%; /* 竖图默认优先保留头顶 */
       display: block;
       transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
     }
@@ -309,87 +309,38 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
-      padding: 36px 0 44px;
+      padding: 36px 0 40px;
     }
     .triptych-grid .photo-box { aspect-ratio: 3 / 4; }
 
-    /* 版式 B：杂志双竖图 + 右侧大字参数 (2张, 3:4) */
-    .feature-spread {
-      display: grid;
-      grid-template-columns: 1fr 1fr 250px;
-      gap: 24px;
-      padding: 36px 0 44px;
-      align-items: stretch;
-    }
-    .feature-spread .photo-box { aspect-ratio: 3 / 4; }
-
-    .spread-aside {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding-left: 18px;
-      border-left: 1px solid var(--line);
-    }
-
-    .spread-big-code {
-      font-size: 64px;
-      font-weight: 300;
-      font-style: italic;
-      line-height: 0.95;
-      letter-spacing: 0.02em;
-      color: var(--text-main);
-    }
-
-    .spread-slash {
-      width: 36px;
-      height: 1px;
-      background-color: rgba(255, 255, 255, 0.45);
-      transform: rotate(-45deg);
-      transform-origin: left center;
-      margin: 44px 0 24px 6px;
-    }
-
-    .spread-notes {
-      font-size: 14px;
-      color: var(--text-sub);
-      font-weight: 300;
-      line-height: 2;
-      letter-spacing: 0.04em;
-    }
-    .spread-notes .muted { color: var(--text-sub); }
-
-    /* 版式 C：四连胶片竖条 (4张, 2:3) */
+    /* 版式 B：四连胶片竖条 (4张, 2:3) */
     .quad-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 18px;
-      padding: 36px 0 44px;
+      padding: 36px 0 40px;
     }
     .quad-grid .photo-box { aspect-ratio: 2 / 3; }
 
-    /* 版式 D：错落三联竖图 (3张, 3:4，中间微错位增加画册呼吸感) */
-    .staggered-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-      padding: 36px 0 76px;
-      align-items: start;
-    }
-    .staggered-grid .photo-box { aspect-ratio: 3 / 4; }
-    .staggered-grid .photo-card:nth-child(2) {
-      transform: translateY(36px);
-    }
-
-    /* 版式 E：双竖幅终场定格 (2张, 3:4 居中大气呈现) */
+    /* 版式 C：双竖图居中展示 (2张, 3:4) */
     .duet-grid {
       max-width: 820px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 36px;
-      padding: 36px 0 44px;
+      padding: 36px 0 40px;
     }
     .duet-grid .photo-box { aspect-ratio: 3 / 4; }
+
+    /* 版式 D：单张跨页横屏大片 (1张, 3:2) */
+    .wide-grid {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 0 40px;
+    }
+    .wide-grid .photo-box { aspect-ratio: 3 / 2; }
+    .wide-grid .photo-box img { object-position: center 30%; }
 
     footer {
       border-top: 1px solid var(--line);
@@ -469,23 +420,18 @@
     @media (max-width: 900px) {
       .container { padding: 0 20px; }
       .profile-layout { grid-template-columns: 1fr; gap: 36px; max-width: 340px; }
-      .triptych-grid, .feature-spread, .staggered-grid, .duet-grid {
+      .triptych-grid, .duet-grid {
         grid-template-columns: 1fr;
         gap: 28px;
       }
-      .staggered-grid { padding-bottom: 44px; }
-      .staggered-grid .photo-card:nth-child(2) { transform: none; }
       .quad-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 14px;
       }
-      .spread-aside {
-        padding-left: 0;
-        padding-top: 20px;
-        border-left: none;
-        border-top: 1px solid var(--line);
+      .editorial-bar {
+        flex-wrap: wrap;
+        font-size: 12px;
       }
-      .spread-big-code { font-size: 48px; }
       .editorial-bar-right { gap: 12px; }
       .lightbox { padding: 20px; }
       .lb-nav { font-size: 26px; padding: 12px; }
@@ -551,7 +497,7 @@
       </div>
     </section>
 
-    <!-- 3. 25张全竖屏作品集自动渲染容器 -->
+    <!-- 3. 25张作品集自动渲染容器 -->
     <main id="gallery-root"></main>
 
     <footer>
@@ -571,138 +517,164 @@
 
   <script>
     // =========================================================================
-    // 【25 张全竖屏精选集配置清单】
-    // 5 种纯竖屏版式：triptych(3张) / feature(2张+参数) / quad(4张长条) / staggered(错落3张) / duet(居中2张)
-    // 如某张图切头，在对应大括号里加 pos: 'center 0%' 即可微调
+    // 【25 张精选集配置清单】—— 只需要在这里修改每组的时间、地点、设备和照片！
+    // 版式说明：
+    //   triptych = 3张竖图 | quad = 4张竖图 | duet = 2张竖图 | wide = 1张横屏大片
+    // 提示：如某张图需要单独微调裁剪位置，写成 { file: '01.jpg', pos: 'center 0%' }
     // =========================================================================
-    const GALLERY_DATA = [
-      // 01 - 03（三联竖图）
+  
+     const GALLERY_DATA = [
+      // ================= 竖屏作品区（01 - 22） =================
+      // 第 01 组：3 张竖图（01 - 03）
       {
         type: 'triptych',
         index: '01.',
         title: '演出舞台',
         tag: '→',
-        year: '2026',
+        time: '2026.04',
+        location: '首尔',
+        gear: 'Canon R6 Mark II · RF 100-500mm',
         photos: [
           { file: '01.jpg' },
           { file: '02.jpg' },
           { file: '03.jpg' }
         ]
       },
-      // 04 - 05（杂志双竖图 + 参数）
-      {
-        type: 'feature',
-        index: '02.',
-        title: '现场特写',
-        tag: '2026',
-        code: "LV’26",
-        time: '2026',
-        location: '首尔',
-        gear: '佳能 R6 Mark II + RF 100-500mm',
-        photos: [
-          { file: '04.jpg' },
-          { file: '05.jpg' }
-        ]
-      },
-      // 06 - 09（四连胶片竖条）
+      // 第 02 组：4 张竖图（04 - 07）
       {
         type: 'quad',
-        index: '03.',
+        index: '02.',
         title: '光影切片',
-        tag: '06—09',
-        year: '2026',
+        tag: '04—07',
+        time: '2026.05',
+        location: '上海',
+        gear: 'Canon R6 Mark II · RF 100-400mm',
         photos: [
+          { file: '04.jpg' },
+          { file: '05.jpg' },
           { file: '06.jpg' },
-          { file: '07.jpg' },
+          { file: '07.jpg' }
+        ]
+      },
+      // 第 03 组：2 张竖图（08 - 09）
+      {
+        type: 'duet',
+        index: '03.',
+        title: '现场特写',
+        tag: '2026',
+        time: '2026.05',
+        location: '上海',
+        gear: 'Canon R7 · EF 100-400mm',
+        photos: [
           { file: '08.jpg' },
           { file: '09.jpg' }
         ]
       },
-      // 10 - 12（错落三联竖图）
+      // 第 04 组：3 张竖图（10 - 12）
       {
-        type: 'staggered',
+        type: 'triptych',
         index: '04.',
-        title: '聚光灯下',
-        tag: '✦',
-        year: '2026',
+        title: '舞台纪实',
+        tag: '→',
+        time: '2026.06',
+        location: '首尔',
+        gear: 'Canon R6 Mark II · RF 100-500mm',
         photos: [
           { file: '10.jpg' },
           { file: '11.jpg' },
           { file: '12.jpg' }
         ]
       },
-      // 13 - 14（杂志双竖图 + 参数）
+      // 第 05 组：4 张竖图（13 - 16）
       {
-        type: 'feature',
+        type: 'quad',
         index: '05.',
-        title: '舞台纪实',
-        tag: '2026',
-        code: "SL’26",
-        time: '2026',
-        location: '首尔',
-        gear: '佳能 R6 Mark II + RF 100-500mm',
+        title: '情绪张力',
+        tag: '13—16',
+        time: '2026.07',
+        location: '上海',
+        gear: 'Canon R7 · RF 100-400mm',
         photos: [
           { file: '13.jpg' },
-          { file: '14.jpg' }
-        ]
-      },
-      // 15 - 17（三联竖图）
-      {
-        type: 'triptych',
-        index: '06.',
-        title: '情绪张力',
-        tag: '→',
-        year: '2026',
-        photos: [
+          { file: '14.jpg' },
           { file: '15.jpg' },
-          { file: '16.jpg' },
-          { file: '17.jpg' }
+          { file: '16.jpg' }
         ]
       },
-      // 18 - 21（四连胶片竖条）
+      // 第 06 组：2 张竖图（17 - 18）
+      {
+        type: 'duet',
+        index: '06.',
+        title: '安可时刻',
+        tag: '2026',
+        time: '2026.08',
+        location: '上海',
+        gear: 'Canon R50 · RF 100-400mm',
+        photos: [
+          { file: '17.jpg' },
+          { file: '18.jpg' }
+        ]
+      },
+      // 第 07 组：4 张竖图（19 - 22）
       {
         type: 'quad',
         index: '07.',
         title: '现场定格',
-        tag: '18—21',
-        year: '2026',
+        tag: '19—22',
+        time: '2026.09',
+        location: '首尔',
+        gear: 'Canon R6 Mark II · RF 100-500mm',
         photos: [
-          { file: '18.jpg' },
           { file: '19.jpg' },
           { file: '20.jpg' },
-          { file: '21.jpg' }
+          { file: '21.jpg' },
+          { file: '22.jpg' }
         ]
       },
-      // 22 - 23（杂志双竖图 + 参数）
+
+      // ================= 横屏宽幅区（23 - 25） =================
+      // 第 08 组：★ 横屏大片 #1（23）
       {
-        type: 'feature',
+        type: 'wide',
         index: '08.',
-        title: '安可时刻',
-        tag: '2026',
-        code: "EN’26",
-        time: '2026',
+        title: '现场宽幅 I',
+        tag: '✦',
+        time: '2026.04',
         location: '首尔',
-        gear: '佳能 R6 Mark II + RF 100-400mm',
+        gear: 'Canon R6 Mark II · RF 100-500mm',
         photos: [
-          { file: '22.jpg' },
           { file: '23.jpg' }
         ]
       },
-      // 24 - 25（双竖幅终场）
+      // 第 09 组：★ 横屏大片 #2（24）
       {
-        type: 'duet',
+        type: 'wide',
         index: '09.',
+        title: '现场宽幅 II',
+        tag: '✦',
+        time: '2026.06',
+        location: '首尔',
+        gear: 'Canon R6 Mark II · RF 100-500mm',
+        photos: [
+          { file: '24.jpg' }
+        ]
+      },
+      // 第 10 组：★ 横屏大片 #3（25）
+      {
+        type: 'wide',
+        index: '10.',
         title: '终场落幕',
         tag: 'FINALE',
-        year: '2026',
+        time: '2026.09',
+        location: '首尔',
+        gear: 'Canon R6 Mark II · RF 100-500mm',
         photos: [
-          { file: '24.jpg' },
           { file: '25.jpg' }
         ]
       }
-    ];
+    ]; 
 
-    // 自动渲染 5 种纯竖屏版式
+    // 自动渲染画廊（无需修改）
     const galleryRoot = document.getElementById('gallery-root');
     const allImages = [];
 
@@ -713,61 +685,37 @@
       return `<img src="images/${p.file}" alt="${p.file}" loading="lazy" data-idx="${idx}"${styleAttr} />`;
     }
 
+    const gridMap = {
+      triptych: 'triptych-grid',
+      quad: 'quad-grid',
+      duet: 'duet-grid',
+      wide: 'wide-grid'
+    };
+
     galleryRoot.innerHTML = GALLERY_DATA.map((group) => {
-      const topBar = `
-        <div class="editorial-bar">
-          <div class="editorial-bar-left"><span>${group.index}</span><span>${group.title}</span></div>
-          <div class="pill-tag">${group.tag}</div>
-          <div class="editorial-bar-right"><span class="accent-star">✦</span><span>/keep records</span></div>
-        </div>
-      `;
-      const bottomBar = `
-        <div class="editorial-bar">
-          <span>${group.year || group.index.replace('.', '')}</span>
-          <span>—— Photography</span>
-        </div>
-      `;
+      // 自动把时间、地点、设备拼接在左下角（留空哪一项就会自动隐藏，不会多出圆点）
+      const metaText = [group.time, group.location, group.gear].filter(Boolean).join(' · ');
 
-      let bodyHtml = '';
-
-      if (group.type === 'feature') {
-        bodyHtml = `
-          <div class="feature-spread">
-            ${group.photos.map(p => `
-              <article class="photo-card"><div class="photo-box">${renderImg(p)}</div></article>
-            `).join('')}
-            <aside class="spread-aside">
-              <div>
-                <div class="spread-big-code">${group.code}</div>
-                <div class="spread-slash"></div>
-              </div>
-              <div class="spread-notes">
-                <p class="muted">
-                  拍摄时间：${group.time}<br />
-                  拍摄地点：${group.location}<br />
-                  拍摄设备：${group.gear}
-                </p>
-              </div>
-            </aside>
+      return `
+        <section class="editorial-spread">
+          <div class="editorial-bar">
+            <div class="editorial-bar-left"><span>${group.index}</span><span>${group.title}</span></div>
+            <div class="pill-tag">${group.tag}</div>
+            <div class="editorial-bar-right"><span class="accent-star">✦</span><span>/keep records</span></div>
           </div>
-        `;
-      } else {
-        const gridMap = {
-          triptych: 'triptych-grid',
-          quad: 'quad-grid',
-          staggered: 'staggered-grid',
-          duet: 'duet-grid'
-        };
-        bodyHtml = `
+
           <div class="${gridMap[group.type]}">
             ${group.photos.map(p => `
               <article class="photo-card"><div class="photo-box">${renderImg(p)}</div></article>
             `).join('')}
           </div>
-        `;
-      }
 
-      return `<section class="editorial-spread">${topBar}${bodyHtml}${bottomBar}</section>`;
+          <div class="editorial-bar">
+            <span class="shoot-meta">${metaText}</span>
+            <span>—— Photography</span>
+          </div>
+        </section>
+      `;
     }).join('');
 
     // 升级版灯箱逻辑（支持左右翻页 + 键盘方向键）
